@@ -1,0 +1,132 @@
+:root {
+  --primary-purple: #7C3AED;
+  --primary-pink: #EC4899;
+  --secondary-purple: #8B5CF6;
+  --secondary-pink: #F472B6;
+  --dark-purple: #5B21B6;
+  --dark-pink: #BE185D;
+}
+
+.light-theme {
+  --bg-primary: #F8F4FF;
+  --bg-secondary: #FFFFFF;
+  --text-primary: #1A1A2E;
+  --text-secondary: #4A4A6A;
+  --border: #E5E7EB;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.dark-theme {
+  --bg-primary: #1A1A2E;
+  --bg-secondary: #24243A;
+  --text-primary: #F3F4F6;
+  --text-secondary: #9CA3AF;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary-purple), var(--primary-pink));
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--dark-purple), var(--dark-pink));
+}
+
+
+/* Note card icon colors */
+.light-theme .pin-btn,
+.light-theme .archive-btn {
+  color: #4A4A6A;
+}
+
+.dark-theme .pin-btn,
+.dark-theme .archive-btn {
+  color: #9CA3AF;
+}
+
+/* Active states */
+.light-theme .pin-btn.active {
+  color: #D97706;
+}
+
+.dark-theme .pin-btn.active {
+  color: #FBBF24;
+}
+
+.light-theme .archive-btn.active {
+  color: #7C3AED;
+}
+
+.dark-theme .archive-btn.active {
+  color: #A78BFA;
+}
+
+/* ====== DARK THEME - TEXT VISIBILITY FIX ====== */
+.dark-theme .note-content p {
+  color: #F3F4F6 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.dark-theme .note-date {
+  color: #D1D5DB !important;
+  opacity: 0.8 !important;
+}
+
+.dark-theme .note-card {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ====== LIGHT THEME - TEXT VISIBILITY ====== */
+.light-theme .note-content p {
+  color: #1A1A2E !important;
+}
+
+.light-theme .note-date {
+  color: #4A4A6A !important;
+  opacity: 0.7 !important;
+}
+
+/* ====== NOTE TEXT - GENERAL IMPROVEMENTS ====== */
+.note-content p {
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark theme - better contrast */
+.dark-theme .note-card[style*="background"] .note-content p {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.dark-theme .note-card[style*="background"] .note-date {
+  color: #E5E7EB !important;
+  opacity: 0.9 !important;
+}
+
+/* Light theme - better contrast */
+.light-theme .note-card[style*="background"] .note-content p {
+  color: #1A1A2E !important;
+}
+
+.light-theme .note-card[style*="background"] .note-date {
+  color: #4A4A6A !important;
+  opacity: 0.8 !important;
+}

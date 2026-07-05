@@ -1,0 +1,137 @@
+/* ====== HOME PAGE ====== */
+.home-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.add-note-container {
+  background: var(--bg-secondary);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.add-note-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 4px;
+}
+
+.add-note-header p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.add-note-form {
+  margin-top: 16px;
+}
+
+.note-input {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 14px;
+  resize: vertical;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  line-height: 1.6;
+}
+
+.note-input:focus {
+  border-color: var(--primary-purple);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+  outline: none;
+}
+
+.input-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.voice-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+}
+
+.voice-btn:hover {
+  background: var(--border);
+  transform: translateY(-2px);
+}
+
+.voice-btn.listening {
+  background: #EF4444;
+  color: white;
+  border-color: #EF4444;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.submit-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+  background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+}
+
+.recent-notes h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@media (max-width: 768px) {
+  .input-actions {
+    flex-direction: column;
+  }
+  
+  .voice-btn,
+  .submit-btn {
+    justify-content: center;
+  }
+}

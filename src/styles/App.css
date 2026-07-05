@@ -1,0 +1,793 @@
+/* ====== RESET & BASE ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 
+    'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - 64px);
+}
+
+/* ====== MAIN CONTENT ====== */
+.main-content {
+  flex: 1;
+  padding: 24px 32px;
+  overflow-y: auto;
+  max-width: calc(100% - 240px);
+}
+
+/* ============================================================ */
+/* ====== NAVBAR ====== */
+/* ============================================================ */
+
+.navbar {
+  padding: 12px 32px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar.light {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.navbar.dark {
+  background: rgba(26, 26, 46, 0.95);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+.nav-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+/* ====== NAV LEFT - LOGO ====== */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.logo-wrapper:hover {
+  background: rgba(124, 58, 237, 0.08);
+  transform: scale(1.02);
+}
+
+.nav-icon {
+  font-size: 28px;
+  color: var(--primary-purple);
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 0 8px rgba(124, 58, 237, 0.2));
+}
+
+.logo-wrapper:hover .nav-icon {
+  transform: rotate(-10deg) scale(1.1);
+  filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.4));
+}
+
+.nav-left h1 {
+  font-size: 22px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  transition: all 0.3s ease;
+}
+
+.logo-wrapper:hover h1 {
+  transform: scale(1.05);
+}
+
+.nav-left h1 span {
+  background: none;
+  -webkit-text-fill-color: var(--text-secondary);
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+/* ====== NAV CENTER - SEARCH ====== */
+.nav-center {
+  flex: 1;
+  max-width: 560px;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: var(--bg-secondary);
+  border-radius: 24px;
+  padding: 6px 16px;
+  gap: 12px;
+  border: 1.5px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.search-bar:focus-within {
+  border-color: var(--primary-purple);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+.search-icon {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 8px 0;
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.5;
+}
+
+.clear-search {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.clear-search:hover {
+  background: rgba(124, 58, 237, 0.1);
+  color: var(--primary-purple);
+}
+
+/* ====== NAV RIGHT - THEME TOGGLE ====== */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.theme-toggle {
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--text-secondary);
+}
+
+.theme-toggle:hover {
+  transform: rotate(180deg) scale(1.1);
+  border-color: var(--primary-purple);
+  color: var(--primary-purple);
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.15);
+}
+
+.theme-toggle:active {
+  transform: rotate(180deg) scale(0.95);
+}
+
+/* ============================================================ */
+/* ====== SIDEBAR ====== */
+/* ============================================================ */
+
+.sidebar {
+  width: 240px;
+  padding: 20px 0;
+  border-right: 1px solid var(--border);
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  height: calc(100vh - 64px);
+  position: sticky;
+  top: 64px;
+  overflow-y: auto;
+}
+
+.sidebar.light {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.sidebar.dark {
+  background: rgba(26, 26, 46, 0.8);
+}
+
+/* ====== SIDEBAR NAV ====== */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 12px;
+}
+
+/* ====== SIDEBAR DIVIDER ====== */
+.sidebar-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 8px 16px;
+}
+
+/* ====== SIDEBAR LINKS ====== */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  border: 1px solid transparent;
+}
+
+/* ✅ Sidebar Link - Hover Effect */
+.sidebar-link:hover {
+  background: rgba(124, 58, 237, 0.08);
+  color: var(--primary-purple);
+  border-color: rgba(124, 58, 237, 0.1);
+  transform: translateX(4px);
+}
+
+/* ✅ Sidebar Link - Active State */
+.sidebar-link.active {
+  background: rgba(124, 58, 237, 0.12);
+  color: var(--primary-purple);
+  border-color: rgba(124, 58, 237, 0.2);
+  box-shadow: 0 2px 12px rgba(124, 58, 237, 0.08);
+}
+
+/* ✅ Sidebar Link - Active Icon */
+.sidebar-link.active svg {
+  color: var(--primary-purple);
+  filter: drop-shadow(0 0 8px rgba(124, 58, 237, 0.2));
+}
+
+/* ✅ Sidebar Link - Icon Dark & Visible */
+.sidebar-link svg {
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+/* ✅ Sidebar Link - Hover Icon */
+.sidebar-link:hover svg {
+  color: var(--primary-purple);
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 12px rgba(124, 58, 237, 0.2));
+}
+
+/* ✅ Sidebar Link - Text */
+.sidebar-link span {
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+}
+
+.sidebar-link:hover span {
+  color: var(--text-primary);
+}
+
+.sidebar-link.active span {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ====== SIDEBAR BADGE ====== */
+.sidebar-link .badge {
+  margin-left: auto;
+  background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+  color: white;
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.sidebar-link:hover .badge {
+  transform: scale(1.1);
+  box-shadow: 0 2px 12px rgba(124, 58, 237, 0.3);
+}
+
+/* ============================================================ */
+/* ====== DARK THEME - SIDEBAR ====== */
+/* ============================================================ */
+
+.sidebar.dark .sidebar-link {
+  color: #9CA3AF;
+}
+
+.sidebar.dark .sidebar-link svg {
+  color: #9CA3AF;
+}
+
+.sidebar.dark .sidebar-link:hover {
+  background: rgba(124, 58, 237, 0.15);
+  color: #C4B5FD;
+}
+
+.sidebar.dark .sidebar-link:hover svg {
+  color: #C4B5FD;
+}
+
+.sidebar.dark .sidebar-link.active {
+  background: rgba(124, 58, 237, 0.2);
+  color: #C4B5FD;
+}
+
+.sidebar.dark .sidebar-link.active svg {
+  color: #C4B5FD;
+}
+
+.sidebar.dark .sidebar-link span {
+  color: #9CA3AF;
+}
+
+.sidebar.dark .sidebar-link:hover span {
+  color: #F3F4F6;
+}
+
+.sidebar.dark .sidebar-link.active span {
+  color: #F3F4F6;
+}
+
+/* ============================================================ */
+/* ====== LIGHT THEME - SIDEBAR ====== */
+/* ============================================================ */
+
+.sidebar.light .sidebar-link {
+  color: #4A4A6A;
+}
+
+.sidebar.light .sidebar-link svg {
+  color: #4A4A6A;
+}
+
+.sidebar.light .sidebar-link:hover {
+  background: rgba(124, 58, 237, 0.08);
+  color: #6C3CE1;
+}
+
+.sidebar.light .sidebar-link:hover svg {
+  color: #6C3CE1;
+}
+
+.sidebar.light .sidebar-link.active {
+  background: rgba(124, 58, 237, 0.1);
+  color: #6C3CE1;
+}
+
+.sidebar.light .sidebar-link.active svg {
+  color: #6C3CE1;
+}
+
+.sidebar.light .sidebar-link span {
+  color: #4A4A6A;
+}
+
+.sidebar.light .sidebar-link:hover span {
+  color: #1A1A2E;
+}
+
+.sidebar.light .sidebar-link.active span {
+  color: #1A1A2E;
+}
+
+/* ============================================================ */
+/* ====== RESPONSIVE ====== */
+/* ============================================================ */
+
+@media (max-width: 1024px) {
+  .nav-center {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 10px 16px;
+  }
+
+  .nav-container {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .nav-center {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .nav-left h1 {
+    font-size: 18px;
+  }
+
+  .nav-left h1 span {
+    display: none;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .main-content {
+    max-width: 100%;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 8px 12px;
+  }
+
+  .nav-icon {
+    font-size: 22px;
+  }
+
+  .nav-left h1 {
+    font-size: 16px;
+  }
+
+  .theme-toggle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .search-bar {
+    padding: 4px 12px;
+  }
+
+  .search-input {
+    font-size: 13px;
+    padding: 6px 0;
+  }
+}
+
+/* ============================================================ */
+/* ====== NOTE CARD - TOP ACTIONS (PIN & ARCHIVE) ====== */
+/* ============================================================ */
+
+.note-card {
+  border-radius: 12px;
+  padding: 18px 20px 14px;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.note-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-purple), var(--primary-pink));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.note-card:hover::before {
+  opacity: 1;
+}
+
+.note-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(124, 58, 237, 0.2);
+}
+
+/* ====== TOP ACTIONS CONTAINER ====== */
+.note-card-actions-top {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.note-card:hover .note-card-actions-top {
+  opacity: 1;
+}
+
+/* ====== PIN BUTTON ====== */
+.pin-btn {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--text-secondary);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.pin-btn:hover {
+  transform: scale(1.15) rotate(15deg);
+  background: rgba(124, 58, 237, 0.15);
+  border-color: var(--primary-purple);
+  color: var(--primary-purple);
+}
+
+/* ✅ PIN BUTTON - ACTIVE (PINNED) */
+.pin-btn.active {
+  color: #F59E0B;
+  background: rgba(245, 158, 11, 0.15);
+  border-color: #F59E0B;
+}
+
+.pin-btn.active:hover {
+  color: #D97706;
+  background: rgba(245, 158, 11, 0.25);
+  border-color: #D97706;
+  transform: scale(1.15) rotate(15deg);
+}
+
+/* ====== ARCHIVE BUTTON ====== */
+.archive-btn {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--text-secondary);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.archive-btn:hover {
+  transform: scale(1.15) translateY(-2px);
+  background: rgba(124, 58, 237, 0.15);
+  border-color: var(--primary-purple);
+  color: var(--primary-purple);
+}
+
+/* ✅ ARCHIVE BUTTON - ACTIVE (ARCHIVED) */
+.archive-btn.active {
+  color: #8B5CF6;
+  background: rgba(139, 92, 246, 0.15);
+  border-color: #8B5CF6;
+}
+
+.archive-btn.active:hover {
+  color: #7C3AED;
+  background: rgba(139, 92, 246, 0.25);
+  border-color: #7C3AED;
+  transform: scale(1.15) translateY(-2px);
+}
+
+/* ====== NOTE CONTENT ====== */
+.note-content {
+  flex: 1;
+  margin-bottom: 12px;
+  min-height: 40px;
+}
+
+.note-content p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-primary);
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+/* ====== NOTE FOOTER ====== */
+.note-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  margin-top: auto;
+}
+
+.note-date {
+  font-size: 11px;
+  color: var(--text-secondary);
+  opacity: 0.6;
+  font-weight: 400;
+}
+
+/* ====== BOTTOM ACTIONS (EDIT & DELETE) ====== */
+.note-actions-bottom {
+  display: flex;
+  gap: 4px;
+}
+
+.note-actions-bottom button {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--text-secondary);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.note-actions-bottom button:hover {
+  transform: scale(1.15) translateY(-2px);
+}
+
+/* ✅ Edit Button */
+.edit-btn:hover {
+  color: var(--primary-purple) !important;
+  background: rgba(124, 58, 237, 0.15) !important;
+  border-color: var(--primary-purple);
+}
+
+/* ✅ Delete Button */
+.delete-btn:hover {
+  color: #EF4444 !important;
+  background: rgba(239, 68, 68, 0.15) !important;
+  border-color: #EF4444;
+}
+
+/* ============================================================ */
+/* ====== DARK THEME - NOTE CARD ====== */
+/* ============================================================ */
+
+.note-card.dark .pin-btn,
+.note-card.dark .archive-btn,
+.note-card.dark .note-actions-bottom button {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #9CA3AF;
+}
+
+.note-card.dark .pin-btn:hover,
+.note-card.dark .archive-btn:hover,
+.note-card.dark .note-actions-bottom button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.note-card.dark .pin-btn.active {
+  color: #FBBF24;
+  background: rgba(251, 191, 36, 0.15);
+  border-color: #FBBF24;
+}
+
+.note-card.dark .archive-btn.active {
+  color: #A78BFA;
+  background: rgba(167, 139, 250, 0.15);
+  border-color: #A78BFA;
+}
+
+/* ============================================================ */
+/* ====== LIGHT THEME - NOTE CARD ====== */
+/* ============================================================ */
+
+.note-card.light .pin-btn,
+.note-card.light .archive-btn,
+.note-card.light .note-actions-bottom button {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(0, 0, 0, 0.05);
+  color: #4A4A6A;
+}
+
+.note-card.light .pin-btn:hover,
+.note-card.light .archive-btn:hover,
+.note-card.light .note-actions-bottom button:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.note-card.light .pin-btn.active {
+  color: #D97706;
+  background: rgba(245, 158, 11, 0.15);
+  border-color: #D97706;
+}
+
+.note-card.light .archive-btn.active {
+  color: #7C3AED;
+  background: rgba(124, 58, 237, 0.15);
+  border-color: #7C3AED;
+}
+
+/* ============================================================ */
+/* ====== RESPONSIVE ====== */
+/* ============================================================ */
+
+@media (max-width: 768px) {
+  .note-card-actions-top {
+    opacity: 1;
+  }
+  
+  .pin-btn,
+  .archive-btn,
+  .note-actions-bottom button {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .note-card {
+    padding: 14px 16px 12px;
+  }
+  
+  .note-content p {
+    font-size: 14px;
+  }
+  
+  .pin-btn,
+  .archive-btn,
+  .note-actions-bottom button {
+    width: 26px;
+    height: 26px;
+  }
+}
